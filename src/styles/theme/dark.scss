@@ -1,4 +1,7 @@
+@use '../abstracts' as *;
+
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg: #{$color-neutral-950};
   --bg-button: #{$color-purple-500};
   --bg-search: #{$color-neutral-900};
