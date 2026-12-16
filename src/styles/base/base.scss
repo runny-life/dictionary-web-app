@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+body {
+  font-family: $ff-sans;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+#root {
+  max-width: rem(736px);
+  min-height: 100vh;
+  padding-top: fluid(24px, 58px, 375px, 768px);
+  padding-bottom: fluid(66px, 105px, 375px, 768px);
+  padding-inline: fluid(24px, 40px, 375px, 768px);
+  margin-inline: auto;
+}
