@@ -1,0 +1,45 @@
+.themeToggle {
+  display: flex;
+  align-items: center;
+  gap: fluid(10px, 20px, 375px, 768px);
+  color: var(--icon-moon);
+  cursor: pointer;
+}
+
+.input {
+  @include visually-hidden;
+}
+
+.input:checked {
+  & + .toggle {
+    &::before {
+      transform: translateX(20px);
+    }
+  }
+}
+
+.input:focus-visible + .toggle {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.toggle {
+  position: relative;
+  display: block;
+  width: rem(40px);
+  height: rem(20px);
+  background-color: var(--bg-button);
+  border-radius: 10px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: rem(14px);
+    height: rem(14px);
+    top: rem(3px);
+    left: rem(3px);
+    background-color: $color-neutral-0;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+  }
+}
