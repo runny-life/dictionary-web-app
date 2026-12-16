@@ -1,7 +1,19 @@
 @use '../abstracts' as *;
 
+:root {
+  --ff-base: #{$ff-sans};
+}
+
+:root[data-font='serif'] {
+  --ff-base: #{$ff-serif};
+}
+
+:root[data-font='mono'] {
+  --ff-base: #{$ff-mono};
+}
+
 body {
-  font-family: $ff-sans;
+  font-family: var(--ff-base);
   color: var(--text);
   background-color: var(--bg);
 }
