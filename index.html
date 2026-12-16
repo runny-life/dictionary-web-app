@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>Dictionary Web App | Frontend Mentor</title>
+    <script>
+      (function () {
+        let saved;
+
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+
+        const isDark =
+          saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
