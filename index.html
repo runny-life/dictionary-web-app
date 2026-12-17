@@ -9,15 +9,18 @@
     <script>
       (function () {
         let saved;
+        let savedFont;
 
         try {
           saved = localStorage.getItem('theme');
+          savedFont = localStorage.getItem('font');
         } catch (e) {}
 
         const isDark =
           saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
         document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        document.documentElement.dataset.font = savedFont ? savedFont : 'sans';
       })();
     </script>
   </head>

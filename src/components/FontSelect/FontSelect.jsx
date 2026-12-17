@@ -1,66 +1,19 @@
+import { useFont } from '@/hooks/useFont.js';
+import { FONTS } from '@/constants/fonts.js';
 import styles from './FontSelect.module.scss';
-import { useEffect, useRef, useState } from 'react';
 import arrowDownIcon from '@/assets/images/icon-arrow-down.svg';
-
-const FONTS_NAME = [
-  { label: 'Sans Serif', value: 'sans' },
-  { label: 'Serif', value: 'serif' },
-  { label: 'Mono', value: 'mono' },
-];
+import { useDropdown } from '@/hooks/useDropdown.js';
 
 function FontSelect() {
-  const [currentFont, setCurrentFont] = useState(FONTS_NAME[0]);
-  const [open, setOpen] = useState(false);
-
-  const rootRef = useRef(null);
-  const buttonRef = useRef(null);
-
-  const onClickOpenDropdown = () => setOpen((prevState) => !prevState);
-
-  const onClickSelectButton = (nameFont) => {
-    setOpen(false);
-    setCurrentFont(nameFont);
-  };
-
-  const focusButton = () => {
-    buttonRef.current?.focus();
-  };
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handlePointerDown = (event) => {
-      if (!rootRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        focusButton();
-      }
-    };
-
-    document.documentElement.addEventListener('pointerdown', handlePointerDown);
-    document.documentElement.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.documentElement.removeEventListener('pointerdown', handlePointerDown);
-      document.documentElement.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-font', currentFont.value);
-  }, [currentFont]);
+  const { currentFont, onClickSelectButton } = useFont();
+  const { open, rootRef, buttonRef, onClickToggleDropdown, close } = useDropdown();
 
   return (
     <div className={styles.fontSelect} ref={rootRef}>
       <button
         className={styles.buttonControl}
         type="button"
-        onClick={onClickOpenDropdown}
+        onClick={onClickToggleDropdown}
         aria-expanded={open}
         ref={buttonRef}
       >
@@ -69,12 +22,15 @@ function FontSelect() {
       </button>
       <div className={styles.dropdown}>
         <ul className={styles.list} role="list">
-          {FONTS_NAME.map((item) => (
+          {FONTS.map((item) => (
             <li key={item.value}>
               <button
                 className={styles.buttonSelect}
                 type="button"
-                onClick={() => onClickSelectButton(item)}
+                onClick={() => {
+                  onClickSelectButton(item);
+                  close();
+                }}
                 aria-current={currentFont.value === item.value}
                 data-font={item.value}
               >
