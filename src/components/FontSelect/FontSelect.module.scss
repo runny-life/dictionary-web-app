@@ -1,0 +1,71 @@
+.fontSelect {
+  position: relative;
+}
+
+.buttonControl {
+  display: flex;
+  align-items: center;
+  gap: rem(16px);
+  font-weight: 700;
+  font-size: fluid(14px, 18px, 375px, 768px);
+  line-height: 1.7;
+  border: none;
+  background: none;
+
+  @include tablet {
+    line-height: 1.33;
+  }
+}
+
+.buttonControl[aria-expanded='true'] + .dropdown {
+  scale: 1;
+  visibility: visible;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + rem(13px));
+  right: 0;
+  min-width: fluid(122px, 183px, 375px, 768px);
+  padding-block: rem(24px);
+  padding-inline: fluid(16px, 24px, 375px, 768px);
+  border-radius: 16px;
+  background-color: var(--bg);
+  box-shadow: var(--box-shadow);
+  scale: 0;
+  visibility: hidden;
+  transform-origin: top right;
+  transition:
+    scale 0.3s ease-in-out,
+    visibility 0.3s ease-in-out;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16px);
+}
+
+.buttonSelect {
+  font-weight: 700;
+  font-size: rem(14px);
+  line-height: 1.7;
+  background: none;
+  border: none;
+  text-wrap: nowrap;
+  cursor: pointer;
+
+  &[data-font='sans'] {
+    font-family: $ff-sans;
+  }
+
+  &[data-font='serif'] {
+    font-family: $ff-serif;
+  }
+
+  &[data-font='mono'] {
+    font-family: $ff-mono;
+    font-size: rem(18px);
+    line-height: 1.33;
+  }
+}

@@ -4,6 +4,10 @@
   --ff-base: #{$ff-sans};
 }
 
+:root[data-font='sans'] {
+  --ff-base: #{$ff-sans};
+}
+
 :root[data-font='serif'] {
   --ff-base: #{$ff-serif};
 }
