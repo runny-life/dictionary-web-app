@@ -2,23 +2,28 @@ import styles from './SearchForm.module.scss';
 import SearchIcon from '@/components/Icons/SearchIcon.jsx';
 import { useState } from 'react';
 
-function SearchForm() {
+function SearchForm({ onSearch }) {
   const [value, setValue] = useState('');
+  const [isEmpty, setIsEmpty] = useState(false);
 
   const onSubmit = (event) => {
     event.preventDefault();
 
-    if (value) {
-      console.log(`${value}`);
+    const word = value.trim();
+
+    if (word) {
+      onSearch(word);
+    } else {
+      setIsEmpty(true);
     }
   };
 
   return (
-    <form onSubmit={(event) => onSubmit(event, value)}>
+    <form className={styles.search} onSubmit={onSubmit} noValidate>
       <label className={styles.label} htmlFor="search">
         Searching for a word in a dictionary
       </label>
-      <div className={styles.searchBar}>
+      <div className={styles.searchBar} data-invalid={isEmpty}>
         <input
           className={styles.input}
           id="search"
@@ -26,12 +31,22 @@ function SearchForm() {
           name="search"
           placeholder="Search for any word…"
           value={value}
-          onChange={(event) => setValue(event.target.value.trim())}
+          aria-invalid={isEmpty}
+          aria-describedby={isEmpty ? 'empty-error' : undefined}
+          onChange={(event) => {
+            setValue(event.target.value);
+            setIsEmpty(false);
+          }}
         />
-        <button className={styles.submit} type="submit">
+        <button className={styles.submit} type="submit" aria-label="Search">
           <SearchIcon />
         </button>
       </div>
+      {isEmpty && (
+        <p className={styles.error} id="empty-error" role="alert">
+          Whoops, can’t be empty…
+        </p>
+      )}
     </form>
   );
 }

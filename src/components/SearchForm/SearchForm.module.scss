@@ -1,3 +1,9 @@
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8px);
+}
+
 .label {
   @include visually-hidden;
 }
@@ -14,6 +20,12 @@
 
   &:focus-within {
     outline: 2px solid var(--accent);
+  }
+
+  &[data-invalid='true'] {
+    &:focus-within {
+      outline-color: var(--error);
+    }
   }
 }
 
@@ -48,4 +60,11 @@
     width: rem(44px);
     height: rem(44px);
   }
+}
+
+.error {
+  font-weight: 400;
+  font-size: rem(20px);
+  line-height: 1.2;
+  color: var(--error);
 }
