@@ -1,25 +1,18 @@
 import styles from './SearchForm.module.scss';
 import SearchIcon from '@/components/Icons/SearchIcon.jsx';
-import { useState } from 'react';
+import { useSearch } from '@/hooks/useSearch.js';
 
 function SearchForm({ onSearch }) {
-  const [value, setValue] = useState('');
-  const [isEmpty, setIsEmpty] = useState(false);
-
-  const onSubmit = (event) => {
-    event.preventDefault();
-
-    const word = value.trim();
-
-    if (word) {
-      onSearch(word);
-    } else {
-      setIsEmpty(true);
-    }
-  };
+  const { value, setValue, isEmpty, setIsEmpty, onSubmit } = useSearch();
 
   return (
-    <form className={styles.search} onSubmit={onSubmit} noValidate>
+    <form
+      className={styles.search}
+      onSubmit={(event) => {
+        onSubmit(event, onSearch);
+      }}
+      noValidate
+    >
       <label className={styles.label} htmlFor="search">
         Searching for a word in a dictionary
       </label>
