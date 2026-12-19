@@ -1,18 +1,15 @@
 import Header from '@/components/Header/Header.jsx';
 import SearchForm from '@/components/SearchForm/SearchForm.jsx';
+import { useDictionary } from '@/hooks/useDictionary.js';
 
 function App() {
-  function handleSearch(word) {
-    if (word) {
-      console.log(word);
-    }
-  }
+  const { search } = useDictionary();
 
   return (
     <>
       <Header />
       <main>
-        <SearchForm onSearch={handleSearch} />
+        <SearchForm onSearch={search} />
       </main>
     </>
   );
